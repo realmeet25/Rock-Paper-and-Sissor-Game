@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+    <style>
+        /* Existing styles remain unchanged */
+    </style>
+</head>
+<body>
+    <h1>Rock Paper Scissors</h1>
+    <div class="choices">
+        <button onclick="playGame('rock')">🪨 Rock</button>
+        <button onclick="playGame('paper')">📄 Paper</button>
+        <button onclick="playGame('scissors')">✂️ Scissors</button>
+    </div>
+    <div class="result" id="result"></div>
+    <div class="scoreboard">
+        <table>
+            <thead>
+                <tr>
+                    <th>Player</th>
+                    <th>Computer</th>
+                    <th>Ties</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td id="playerScore">0</td>
+                    <td id="computerScore">0</td>
+                    <td id="tieScore">0</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div class="save-score">
+        <input type="text" id="playerName" placeholder="Enter your name" />
+        <button onclick="saveScore()">Save Score</button>
+    </div>
+    <div class="saved-scores">
+        <h2>Saved Scores</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Player Score</th>
+                    <th>Computer Score</th>
+                    <th>Ties</th>
+                </tr>
+            </thead>
+            <tbody id="savedScoresTable">
+                <!-- Saved scores will appear here -->
+            </tbody>
+        </table>
+    </div>
+
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            margin: 0;
+            height: 100vh;
+        }
+
+        h1 {
+            color: #4CAF50;
+        }
+
+        .choices button {
+            font-size: 1.2em;
+            margin: 10px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .choices button:hover {
+            background-color: #45a049;
+        }
+
+        .result {
+            margin: 20px;
+            font-size: 1.5em;
+            color: #ff5722;
+        }
+
+        .scoreboard table, .saved-scores table {
+            margin: 20px auto;
+            border-collapse: collapse;
+            width: 80%;
+            max-width: 600px;
+        }
+
+        .scoreboard th, .scoreboard td, .saved-scores th, .saved-scores td {
+            border: 1px solid #ddd;
+            padding: 8px;
+        }
+
+        .scoreboard th, .saved-scores th {
+            background-color: #4CAF50;
+            color: white;
+        }
+
+        .save-score input {
+            padding: 10px;
+            margin: 10px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        .save-score button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #4CAF50;
+            color: white;
+            cursor: pointer;
+        }
+
+        .save-score button:hover {
+            background-color: #45a049;
+        }
+    </style>
+    <script>
+        let playerScore = 0;
+        let computerScore = 0;
+        let tieScore = 0;
+        let savedScores = [];
+
+        function playGame(playerChoice) {
+            const choices = ['rock', 'paper', 'scissors'];
+            const emojis = { rock: '🪨', paper: '📄', scissors: '✂️' };
+            const computerChoice = choices[Math.floor(Math.random() * choices.length)];
+
+            let result = '';
+            if (playerChoice === computerChoice) {
+                result = `It's a tie! Both chose ${emojis[playerChoice]} ${playerChoice}.`;
+                tieScore++;
+            } else if (
+                (playerChoice === 'rock' && computerChoice === 'scissors') ||
+                (playerChoice === 'paper' && computerChoice === 'rock') ||
+                (playerChoice === 'scissors' && computerChoice === 'paper')
+            ) {
+                result = `You win! ${emojis[playerChoice]} ${playerChoice} beats ${emojis[computerChoice]} ${computerChoice}.`;
+                playerScore++;
+            } else {
+                result = `You lose! ${emojis[computerChoice]} ${computerChoice} beats ${emojis[playerChoice]} ${playerChoice}.`;
+                computerScore++;
+            }
+
+            document.getElementById('result').textContent = result;
+            document.getElementById('playerScore').textContent = playerScore;
+            document.getElementById('computerScore').textContent = computerScore;
+            document.getElementById('tieScore').textContent = tieScore;
+        }
+
+        function saveScore() {
+            const playerName = document.getElementById('playerName').value.trim();
+            if (!playerName) {
+                alert('Please enter your name before saving the score.');
+                return;
+            }
+
+            const savedScoresTable = document.getElementById('savedScoresTable');
+            const newRow = document.createElement('tr');
+            newRow.innerHTML = `<td>${playerName}</td><td>${playerScore}</td><td>${computerScore}</td><td>${tieScore}</td>`;
+            savedScoresTable.appendChild(newRow);
+
+            // Save the score in the savedScores array
+            savedScores.push({ name: playerName, playerScore, computerScore, tieScore });
+            console.log('Saved Scores:', savedScores);
+
+            // Reset the game for a new person
+            resetGame();
+        }
+
+        function resetGame() {
+            playerScore = 0;
+            computerScore = 0;
+            tieScore = 0;
+            document.getElementById('playerScore').textContent = playerScore;
+            document.getElementById('computerScore').textContent = computerScore;
+            document.getElementById('tieScore').textContent = tieScore;
+            document.getElementById('result').textContent = '';
+            document.getElementById('playerName').value = '';
+        }
+    </script>
